@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560">
+  <style>
+    .bg { fill: #ffffff; }
+    .frame { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .box { fill: #ffffff; stroke: #000000; stroke-width: 1.2; rx: 4; ry: 4; }
+    .subframe { fill: #ffffff; stroke: #000000; stroke-width: 1; stroke-dasharray: none; }
+    .diamond { fill: #ffffff; stroke: #000000; stroke-width: 1.2; }
+    .arrow { stroke: #000000; stroke-width: 1.2; fill: none; marker-end: url(#ah); }
+    .arrow-nohead { stroke: #000000; stroke-width: 1.2; fill: none; }
+    text { font-family: "Times New Roman", Times, serif; font-size: 11px; text-anchor: middle; fill: #000000; }
+    .branch-hdr { font-family: "Times New Roman", Times, serif; font-size: 11.5px; font-weight: bold; fill: #000000; }
+    .caption { font-family: "Times New Roman", Times, serif; font-size: 12px; text-anchor: start; fill: #000000; }
+    .lbl { font-family: "Times New Roman", Times, serif; font-size: 10px; font-weight: bold; fill: #000000; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <rect width="1020" height="560" class="bg" />
+
+  <!-- ================= FIGURE 1 (LEFT) ================= -->
+  <g id="figure-1">
+    <rect x="20" y="20" width="460" height="480" class="frame" />
+
+    <!-- Step 1: Webcam Input -->
+    <rect x="130" y="38" width="240" height="26" class="box" />
+    <text x="250" y="55">Webcam Input (Real-Time Video)</text>
+    <path d="M 250 64 L 250 80" class="arrow" />
+
+    <!-- Step 2: Face & Eye Landmark Extraction -->
+    <rect x="120" y="80" width="260" height="26" class="box" />
+    <text x="250" y="97">Face and Eye Landmark Extraction (MediaPipe)</text>
+    <path d="M 250 106 L 250 122" class="arrow" />
+
+    <!-- Step 3: Gaze Estimation & Kalman Smoothing -->
+    <rect x="110" y="122" width="280" height="28" class="box" />
+    <text x="250" y="136">Gaze Estimation and 2D Adaptive</text>
+    <text x="250" y="146">Kalman Smoothing</text>
+    <path d="M 250 150 L 250 166" class="arrow" />
+
+    <!-- Step 4: Gaze Dwell Priming / Card Highlighting -->
+    <rect x="110" y="166" width="280" height="26" class="box" id="f1-dwell" />
+    <text x="250" y="183">Gaze Dwell Priming / Card Highlighting (400 ms)</text>
+    <path d="M 250 192 L 250 210" class="arrow" />
+
+    <!-- Step 5: Decision Diamond -->
+    <polygon points="250,210 375,236 250,262 125,236" class="diamond" />
+    <text x="250" y="233">Intentional Blink Detected</text>
+    <text x="250" y="244">(220–850 ms)?</text>
+
+    <!-- Branch No: loop back to Step 4 -->
+    <path d="M 375 236 L 410 236 L 410 179 L 390 179" class="arrow" />
+    <text x="390" y="230" class="lbl">No</text>
+
+    <!-- Branch Yes: Downward to Selection Confirmation -->
+    <path d="M 250 262 L 250 284" class="arrow" />
+    <text x="260" y="274" class="lbl">Yes</text>
+
+    <!-- Step 7: Selection Confirmation and Commit -->
+    <rect x="130" y="284" width="240" height="26" class="box" />
+    <text x="250" y="301">Selection Confirmation and Commit</text>
+    <path d="M 250 310 L 250 328" class="arrow" />
+
+    <!-- Step 8: Text Generation and Next-Word Prediction -->
+    <rect x="120" y="328" width="260" height="26" class="box" />
+    <text x="250" y="345">Text Generation and Next-Word Prediction</text>
+    <path d="M 250 354 L 250 372" class="arrow" />
+
+    <!-- Step 9: Speech Output (Multilingual TTS) -->
+    <rect x="120" y="372" width="260" height="26" class="box" />
+    <text x="250" y="389">Speech Output (Multilingual Text-to-Speech)</text>
+
+    <!-- Figure 1 Caption -->
+    <text x="20" y="525" class="caption"><strong>Figure 1:</strong> Overall workflow of the EyeSpeakAI assistive communication system.</text>
+  </g>
+
+  <!-- ================= FIGURE 2 (RIGHT) ================= -->
+  <g id="figure-2">
+    <rect x="520" y="20" width="480" height="480" class="frame" />
+
+    <!-- Top Step 1: Capture RGB Video Frame -->
+    <rect x="635" y="34" width="250" height="24" class="box" />
+    <text x="760" y="50">Capture RGB Video Frame from Webcam</text>
+    <path d="M 760 58 L 760 70" class="arrow" />
+
+    <!-- Top Step 2: Frame Preprocessing -->
+    <rect x="645" y="70" width="230" height="24" class="box" />
+    <text x="760" y="86">Frame Preprocessing</text>
+    <path d="M 760 94 L 760 106" class="arrow" />
+
+    <!-- Top Step 3: MediaPipe FaceLandmarker -->
+    <rect x="625" y="106" width="270" height="24" class="box" />
+    <text x="760" y="122">MediaPipe FaceLandmarker (468 Face &amp; Iris Points)</text>
+    
+    <!-- Fork Arrows to Branches A & B -->
+    <path d="M 760 130 L 760 142" class="arrow-nohead" />
+    <path d="M 760 142 L 640 142 L 640 155" class="arrow" />
+    <path d="M 760 142 L 870 142 L 870 155" class="arrow" />
+
+    <!-- Branch A: Gaze Processing Box -->
+    <rect x="535" y="155" width="210" height="175" class="subframe" />
+    <text x="640" y="172" class="branch-hdr">Gaze Processing</text>
+    
+    <rect x="545" y="182" width="190" height="22" class="box" />
+    <text x="640" y="196">Iris Coordinate Mapping</text>
+    <path d="M 640 204 L 640 214" class="arrow" />
+
+    <rect x="545" y="214" width="190" height="22" class="box" />
+    <text x="640" y="228">2D Adaptive Kalman Smoothing</text>
+    <path d="M 640 236 L 640 246" class="arrow" />
+
+    <rect x="545" y="246" width="190" height="22" class="box" />
+    <text x="640" y="260">Screen Gaze Coordinates</text>
+    <path d="M 640 268 L 640 278" class="arrow" />
+
+    <rect x="545" y="278" width="190" height="22" class="box" />
+    <text x="640" y="292">Card Collision &amp; Gaze Dwell</text>
+    <path d="M 640 300 L 640 306" class="arrow" />
+
+    <rect x="545" y="306" width="190" height="20" class="box" style="stroke-width:1.5;" />
+    <text x="640" y="320" style="font-weight:bold;">READY State (Highlighted)</text>
+
+    <!-- Branch B: Blink Processing Box -->
+    <rect x="765" y="155" width="220" height="110" class="subframe" />
+    <text x="875" y="172" class="branch-hdr">Blink Processing</text>
+
+    <rect x="775" y="182" width="200" height="22" class="box" />
+    <text x="875" y="196">Eye Aspect Ratio (EAR) Math</text>
+    <path d="M 875 204 L 875 214" class="arrow" />
+
+    <rect x="775" y="214" width="200" height="22" class="box" />
+    <text x="875" y="228">Dual-Threshold Hysteresis Check</text>
+    <path d="M 875 236 L 875 246" class="arrow" />
+
+    <rect x="775" y="246" width="200" height="22" class="box" />
+    <text x="875" y="260">Blink Duration Validation</text>
+
+    <!-- Join to Decision Diamond -->
+    <path d="M 875 268 L 875 348 L 860 348" class="arrow" />
+    <path d="M 640 326 L 640 348 L 660 348" class="arrow" />
+
+    <!-- Decision Diamond: Intentional Blink Duration Validated? -->
+    <polygon points="760,332 870,352 760,372 650,352" class="diamond" />
+    <text x="760" y="348">Intentional Blink Duration</text>
+    <text x="760" y="359">Validated (220–850 ms)?</text>
+
+    <!-- Branch No: Reject / continue loop -->
+    <path d="M 870 352 L 970 352 L 970 200 L 950 200" class="arrow" />
+    <text x="915" y="345" class="lbl">No (Reject)</text>
+
+    <!-- Branch Yes: Downward to Confirm Selection -->
+    <path d="M 760 372 L 760 390" class="arrow" />
+    <text x="770" y="382" class="lbl">Yes</text>
+
+    <!-- Confirm Selection (Target in READY State) -->
+    <rect x="635" y="390" width="250" height="24" class="box" />
+    <text x="760" y="405">Confirm Selection (Item in READY State)</text>
+    <path d="M 760 414 L 760 426" class="arrow" />
+
+    <!-- Commit Selection to Buffer -->
+    <rect x="635" y="426" width="250" height="22" class="box" />
+    <text x="760" y="440">Commit Selection to Message Buffer</text>
+    <path d="M 760 448 L 760 458" class="arrow" />
+
+    <!-- Output Selected Character or Phrase -->
+    <rect x="635" y="458" width="250" height="22" class="box" />
+    <text x="760" y="472">Output Selected Character or Phrase</text>
+
+    <!-- Figure 2 Caption -->
+    <text x="520" y="525" class="caption"><strong>Figure 2:</strong> Eye tracking and intentional blink detection workflow.</text>
+  </g>
+</svg>

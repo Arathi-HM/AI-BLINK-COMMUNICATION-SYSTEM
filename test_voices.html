@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>SpeechSynthesis Voice Inspection</h1>
+<pre id="log" style="font-family: monospace; white-space: pre-wrap; font-size: 14px;"></pre>
+<script>
+function dumpVoices() {
+  const voices = window.speechSynthesis.getVoices();
+  const el = document.getElementById('log');
+  el.textContent = 'SpeechSynthesis.getVoices() inspection:\n';
+  el.textContent += 'Total voices returned: ' + voices.length + '\n';
+  
+  const knVoices = voices.filter(v => 
+    (v.lang && (v.lang.toLowerCase().startsWith('kn') || v.lang.toLowerCase().includes('kannada'))) ||
+    (v.name && v.name.toLowerCase().includes('kannada'))
+  );
+  
+  el.textContent += 'Kannada (kn / kn-IN) voices count: ' + knVoices.length + '\n\n';
+  
+  voices.forEach((v, i) => {
+    el.textContent += `[${i+1}] Name: "${v.name}" | Lang: "${v.lang}" | LocalService: ${v.localService} | Default: ${v.default}\n`;
+  });
+
+  // Test speaking Kannada with SpeechSynthesis
+  el.textContent += '\n--- Testing Kannada Utterance with SpeechSynthesis ---\n';
+  try {
+    const utt = new SpeechSynthesisUtterance("ನನಗೆ ನೀರು ಬೇಕು.");
+    utt.lang = "kn-IN";
+    if (knVoices.length > 0) {
+      utt.voice = knVoices[0];
+      el.textContent += 'Assigned voice: ' + knVoices[0].name + '\n';
+    } else {
+      el.textContent += 'No Kannada voice available in getVoices()! utt.voice is null.\n';
+    }
+    utt.onstart = () => { el.textContent += 'Utterance started.\n'; };
+    utt.onend = () => { el.textContent += 'Utterance ended.\n'; };
+    utt.onerror = (e) => { el.textContent += 'Utterance error: ' + e.error + '\n'; };
+    window.speechSynthesis.speak(utt);
+  } catch (err) {
+    el.textContent += 'Error attempting speak(): ' + err + '\n';
+  }
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = dumpVoices;
+  dumpVoices();
+  setTimeout(dumpVoices, 400);
+} else {
+  document.getElementById('log').textContent = 'speechSynthesis not supported.';
+}
+</script>
+</body>
+</html>

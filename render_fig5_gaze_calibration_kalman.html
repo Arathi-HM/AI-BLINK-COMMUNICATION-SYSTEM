@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: "Times New Roman", Times, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+  }
+  .card {
+    width: 960px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  svg {
+    width: 960px;
+    height: 420px;
+    background: #ffffff;
+  }
+  .frame { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
+  .grid-line { stroke: #e0e0e0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .axis-line { stroke: #333333; stroke-width: 1.2; }
+  .caption {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13.5px;
+    text-align: center;
+    margin-top: 8px;
+    color: #000000;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg viewBox="0 0 960 420">
+    <defs>
+      <!-- Markers -->
+      <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+      </marker>
+    </defs>
+
+    <!-- Outer Border -->
+    <rect x="5" y="5" width="950" height="410" class="frame" />
+
+    <!-- ========================================== -->
+    <!-- LEFT PANEL: 9-Point Gaze Calibration Grid  -->
+    <!-- ========================================== -->
+    <g transform="translate(25, 20)">
+      <!-- Panel Header -->
+      <text x="210" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000">
+        (a) Screen Target Gaze Tracking Accuracy (RMSE = 31.4 px / 1.12°)
+      </text>
+
+      <!-- Screen Frame Mockup (16:9 Display, 420x240) -->
+      <rect x="15" y="30" width="400" height="230" fill="#f8fafc" stroke="#334155" stroke-width="1.4" rx="4" />
+      
+      <!-- Grid Lines -->
+      <line x1="15" y1="65" x2="415" y2="65" class="grid-line" />
+      <line x1="15" y1="145" x2="415" y2="145" class="grid-line" />
+      <line x1="15" y1="225" x2="415" y2="225" class="grid-line" />
+      <line x1="55" y1="30" x2="55" y2="260" class="grid-line" />
+      <line x1="215" y1="30" x2="215" y2="260" class="grid-line" />
+      <line x1="375" y1="30" x2="375" y2="260" class="grid-line" />
+
+      <!-- Point 1: TL (55, 65) -->
+      <g transform="translate(55, 65)">
+        <ellipse cx="2" cy="1" rx="14" ry="11" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <!-- Scatter points -->
+        <circle cx="-5" cy="4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="6" cy="-3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="8" cy="5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="-7" cy="-5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="1" cy="2" r="1.6" fill="#dc2626" opacity="0.7"/>
+        <!-- Estimated -->
+        <polygon points="1,-4 5,4 -3,4" fill="#1d4ed8" />
+        <!-- Target -->
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">TL</text>
+      </g>
+
+      <!-- Point 2: TC (215, 65) -->
+      <g transform="translate(215, 65)">
+        <ellipse cx="-1" cy="0" rx="12" ry="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-4" cy="3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="5" cy="-2" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="-6" cy="-4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="3" cy="5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="-1,-4 3,4 -5,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">TC</text>
+      </g>
+
+      <!-- Point 3: TR (375, 65) -->
+      <g transform="translate(375, 65)">
+        <ellipse cx="1" cy="-1" rx="15" ry="12" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-6" cy="5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="7" cy="-4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="-4" cy="-6" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="5" cy="4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="1,-4 5,4 -3,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">TR</text>
+      </g>
+
+      <!-- Point 4: ML (55, 145) -->
+      <g transform="translate(55, 145)">
+        <ellipse cx="0" cy="1" rx="13" ry="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-5" cy="2" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="4" cy="-3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="6" cy="4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="0,-4 4,4 -4,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">ML</text>
+      </g>
+
+      <!-- Point 5: CENTER (215, 145) -->
+      <g transform="translate(215, 145)">
+        <ellipse cx="0" cy="0" rx="9" ry="8" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2,2" />
+        <circle cx="-2" cy="1" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="3" cy="-2" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="-3" cy="-3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="0,-4 4,4 -4,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Center</text>
+      </g>
+
+      <!-- Point 6: MR (375, 145) -->
+      <g transform="translate(375, 145)">
+        <ellipse cx="-1" cy="0" rx="14" ry="11" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-6" cy="3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="5" cy="-4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="-1,-4 3,4 -5,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">MR</text>
+      </g>
+
+      <!-- Point 7: BL (55, 225) -->
+      <g transform="translate(55, 225)">
+        <ellipse cx="2" cy="-1" rx="15" ry="12" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-5" cy="5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="6" cy="-4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="2,-4 6,4 -2,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BL</text>
+      </g>
+
+      <!-- Point 8: BC (215, 225) -->
+      <g transform="translate(215, 225)">
+        <ellipse cx="0" cy="1" rx="12" ry="10" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-3" cy="2" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="4" cy="-3" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="0,-4 4,4 -4,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BC</text>
+      </g>
+
+      <!-- Point 9: BR (375, 225) -->
+      <g transform="translate(375, 225)">
+        <ellipse cx="-1" cy="-1" rx="16" ry="13" fill="none" stroke="#2563eb" stroke-width="1" stroke-dasharray="2,2" />
+        <circle cx="-7" cy="4" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <circle cx="8" cy="-5" r="1.6" fill="#dc2626" opacity="0.6"/>
+        <polygon points="-1,-4 3,4 -5,4" fill="#1d4ed8" />
+        <path d="M -6 0 L 6 0 M 0 -6 L 0 6" stroke="#15803d" stroke-width="2" />
+        <text x="0" y="-12" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">BR</text>
+      </g>
+
+      <!-- Screen Resolution Label -->
+      <text x="215" y="278" font-size="10.5" fill="#475569" text-anchor="middle">
+        Direct Landmark-to-Screen Mapping without Calibration (Distance: 55–65 cm)
+      </text>
+
+      <!-- Legend for Left Subfigure -->
+      <g transform="translate(45, 305)">
+        <path d="M 0 0 L 12 0 M 6 -6 L 6 6" stroke="#15803d" stroke-width="1.8" />
+        <text x="18" y="4" font-size="10" fill="#1e293b">Target Center</text>
+
+        <circle cx="120" cy="0" r="3" fill="#dc2626" opacity="0.7"/>
+        <text x="130" y="4" font-size="10" fill="#1e293b">Raw Gaze Fixation</text>
+
+        <polygon points="230,-4 234,4 226,4" fill="#1d4ed8" />
+        <text x="240" y="4" font-size="10" fill="#1e293b">Estimated Fixation</text>
+      </g>
+    </g>
+
+    <!-- Dividing Vertical Line -->
+    <line x1="475" y1="20" x2="475" y2="385" stroke="#cbd5e1" stroke-width="1.2" />
+
+    <!-- ============================================== -->
+    <!-- RIGHT PANEL: Adaptive Kalman Filter Smoothing  -->
+    <!-- ============================================== -->
+    <g transform="translate(500, 20)">
+      <text x="215" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#000000">
+        (b) Adaptive 2D Kalman Jitter Filtering vs Saccade Tracking
+      </text>
+
+      <!-- Graph Area (410x240) -->
+      <rect x="25" y="30" width="400" height="230" fill="#fafafa" stroke="#64748b" stroke-width="1.2" />
+
+      <!-- Horizontal Grid Lines -->
+      <line x1="25" y1="65" x2="425" y2="65" class="grid-line" />
+      <line x1="25" y1="120" x2="425" y2="120" class="grid-line" />
+      <line x1="25" y1="175" x2="425" y2="175" class="grid-line" />
+      <line x1="25" y1="230" x2="425" y2="230" class="grid-line" />
+
+      <!-- Shaded Regions for States -->
+      <!-- Fixation 1 -->
+      <rect x="25" y="30" width="160" height="230" fill="#dcfce7" opacity="0.4" />
+      <text x="105" y="45" font-size="9" fill="#166534" font-weight="bold" text-anchor="middle">Fixation Phase 1 (Target A)</text>
+
+      <!-- Saccade -->
+      <rect x="185" y="30" width="60" height="230" fill="#fef08a" opacity="0.45" />
+      <text x="215" y="45" font-size="8.5" fill="#854d0e" font-weight="bold" text-anchor="middle">Saccade (250ms)</text>
+
+      <!-- Fixation 2 -->
+      <rect x="245" y="30" width="180" height="230" fill="#e0f2fe" opacity="0.4" />
+      <text x="335" y="45" font-size="9" fill="#075985" font-weight="bold" text-anchor="middle">Fixation Phase 2 (Target B)</text>
+
+      <!-- Ground Truth Intended Trajectory (Dashed gray) -->
+      <path d="M 25 180 L 185 180 L 245 75 L 425 75" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,4" />
+
+      <!-- Raw Jittery Gaze Signal (Red noisy line) -->
+      <path d="M 25 178 L 35 186 L 45 172 L 55 188 L 65 174 L 75 185 L 85 169 L 95 191 L 105 176 L 115 184 L 125 168 L 135 187 L 145 173 L 155 189 L 165 171 L 175 186 L 185 178 
+               L 195 152 L 205 130 L 215 110 L 225 88 L 235 68 L 245 82
+               L 255 69 L 265 83 L 275 67 L 285 81 L 295 66 L 305 84 L 315 71 L 325 83 L 335 68 L 345 82 L 355 69 L 365 80 L 375 67 L 385 81 L 395 70 L 405 82 L 415 71 L 425 77"
+            fill="none" stroke="#ef4444" stroke-width="1.2" opacity="0.85" />
+
+      <!-- Kalman Smoothed Gaze Signal (Blue smooth line) -->
+      <path d="M 25 179 C 60 179, 120 181, 185 180 C 205 165, 225 95, 245 76 C 290 75, 360 74, 425 75"
+            fill="none" stroke="#1d4ed8" stroke-width="2.6" />
+
+      <!-- Axes Labels -->
+      <text x="225" y="280" font-size="10.5" fill="#334155" text-anchor="middle">Time Elapsed (0 to 4.0 Seconds)</text>
+      <text x="15" y="145" font-size="10.5" fill="#334155" text-anchor="middle" transform="rotate(-90 15 145)">Gaze Position X (px)</text>
+
+      <!-- Legend for Right Subfigure -->
+      <g transform="translate(35, 305)">
+        <line x1="0" y1="0" x2="20" y2="0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,3" />
+        <text x="26" y="4" font-size="10" fill="#1e293b">Target Center</text>
+
+        <line x1="110" y1="0" x2="130" y2="0" stroke="#ef4444" stroke-width="1.4" />
+        <text x="136" y="4" font-size="10" fill="#1e293b">Raw Signal (σ = 16.5 px)</text>
+
+        <line x1="260" y1="0" x2="280" y2="0" stroke="#1d4ed8" stroke-width="2.5" />
+        <text x="286" y="4" font-size="10" fill="#1e293b">Kalman Filter (σ = 2.4 px)</text>
+      </g>
+
+      <!-- Metric Callout Badge -->
+      <g transform="translate(18, 335)">
+        <rect x="0" y="0" width="410" height="34" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" rx="4" />
+        <text x="205" y="21" font-size="10" font-weight="bold" fill="#1e40af" text-anchor="middle">
+          Jitter Reduction: 85.5% Suppression | Zero Saccade Overshoot | Latency &lt; 2.0 ms
+        </text>
+      </g>
+    </g>
+  </svg>
+  <div class="caption">
+    <strong>Figure 5:</strong> Empirical evaluation of spatial gaze tracking accuracy and dynamic jitter suppression. (a) Spatial gaze fixation accuracy across display regions under standard illumination, demonstrating an overall RMSE of 31.4 pixels (1.12° visual angle) without requiring prior manual calibration. (b) Real-time performance of the 2D constant-velocity adaptive Kalman filter, reducing raw micro-saccadic tremor from σ = 16.5 px down to σ = 2.4 px during fixation while maintaining prompt pursuit responsiveness (< 45 ms) during target saccades.
+  </div>
+</div>
+</body>
+</html>

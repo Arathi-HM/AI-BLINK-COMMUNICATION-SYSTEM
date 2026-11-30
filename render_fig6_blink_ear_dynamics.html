@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: "Times New Roman", Times, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+  }
+  .card {
+    width: 960px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  svg {
+    width: 960px;
+    height: 430px;
+    background: #ffffff;
+  }
+  .frame { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
+  .grid-line { stroke: #e2e8f0; stroke-width: 0.8; stroke-dasharray: 3,3; }
+  .caption {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13.5px;
+    text-align: center;
+    margin-top: 8px;
+    color: #000000;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg viewBox="0 0 960 430">
+    <!-- Outer Border -->
+    <rect x="5" y="5" width="950" height="420" class="frame" />
+
+    <!-- Graph Header -->
+    <text x="480" y="28" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">
+      Temporal Eye Aspect Ratio (EAR) Profile and Intentional Selection Blink Classification
+    </text>
+
+    <!-- Main Plot Area (x: 75 to 910, y: 55 to 300) -> width 835, height 245 -->
+    <rect x="75" y="55" width="835" height="245" fill="#fcfcfc" stroke="#475569" stroke-width="1.2" />
+
+    <!-- Horizontal Grid Lines for EAR values (0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35) -->
+    <line x1="75" y1="85.6" x2="910" y2="85.6" class="grid-line" />
+    <line x1="75" y1="116.2" x2="910" y2="116.2" class="grid-line" />
+    <line x1="75" y1="146.9" x2="910" y2="146.9" class="grid-line" />
+    <line x1="75" y1="177.5" x2="910" y2="177.5" class="grid-line" />
+    <line x1="75" y1="208.1" x2="910" y2="208.1" class="grid-line" />
+    <line x1="75" y1="238.8" x2="910" y2="238.8" class="grid-line" />
+    <line x1="75" y1="269.4" x2="910" y2="269.4" class="grid-line" />
+
+    <!-- Y-axis Labels -->
+    <text x="68" y="89" font-size="10" text-anchor="end" fill="#334155">0.35</text>
+    <text x="68" y="119" font-size="10" text-anchor="end" fill="#334155">0.30</text>
+    <text x="68" y="150" font-size="10" text-anchor="end" font-weight="bold" fill="#15803d">0.25 (Open)</text>
+    <text x="68" y="181" font-size="10" text-anchor="end" font-weight="bold" fill="#b91c1c">0.20 (Closed)</text>
+    <text x="68" y="211" font-size="10" text-anchor="end" fill="#334155">0.15</text>
+    <text x="68" y="242" font-size="10" text-anchor="end" fill="#334155">0.10</text>
+    <text x="68" y="272" font-size="10" text-anchor="end" fill="#334155">0.05</text>
+    <text x="68" y="303" font-size="10" text-anchor="end" fill="#334155">0.00</text>
+
+    <!-- Y Axis Title -->
+    <text x="22" y="177" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle" transform="rotate(-90 22 177)">
+      Eye Aspect Ratio (EAR)
+    </text>
+
+    <!-- X Axis Title & Ticks -->
+    <text x="75" y="318" font-size="10" text-anchor="middle" fill="#334155">0.0 s</text>
+    <text x="242" y="318" font-size="10" text-anchor="middle" fill="#334155">1.0 s</text>
+    <text x="409" y="318" font-size="10" text-anchor="middle" fill="#334155">2.0 s</text>
+    <text x="576" y="318" font-size="10" text-anchor="middle" fill="#334155">3.0 s</text>
+    <text x="743" y="318" font-size="10" text-anchor="middle" fill="#334155">4.0 s</text>
+    <text x="910" y="318" font-size="10" text-anchor="middle" fill="#334155">5.0 s</text>
+    <text x="492" y="336" font-size="11.5" font-weight="bold" fill="#0f172a" text-anchor="middle">
+      Timeline / Elapsed Time (Seconds)
+    </text>
+
+    <!-- Hysteresis Band Shading: Y between 146.9 (0.25) and 177.5 (0.20) -->
+    <rect x="75" y="146.9" width="835" height="30.6" fill="#fef3c7" opacity="0.6" />
+    <line x1="75" y1="146.9" x2="910" y2="146.9" stroke="#15803d" stroke-width="1.6" stroke-dasharray="4,3" />
+    <line x1="75" y1="177.5" x2="910" y2="177.5" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" />
+
+    <!-- Refractory Debounce Shading after Intentional Blink: 2.72s to 3.07s (350ms) -->
+    <rect x="529" y="55" width="58.5" height="245" fill="#dbeafe" opacity="0.55" />
+    <text x="558" y="75" font-size="8.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Debounce Cooldown</text>
+    <text x="558" y="87" font-size="8" fill="#1e40af" text-anchor="middle">(350 ms Refractory)</text>
+
+    <!-- Clean Continuous EAR Curve (No comments inside path string) -->
+    <!-- Open baseline ~110 (EAR 0.31) -->
+    <!-- Event 1: Noise Spike (175, 192) -->
+    <!-- Event 2: Involuntary blink (309, 235) -->
+    <!-- Event 3: Intentional voluntary blink (492, 260) -->
+    <!-- Event 4: Prolonged resting closure (710 to 860, y=262) -->
+    <path d="M 75 110 
+             C 105 111, 145 109, 170 110 
+             L 173 110 L 175 192 L 177 110 
+             C 200 109, 275 110, 290 111 
+             C 300 111, 303 235, 309 235 
+             C 315 235, 318 111, 328 110 
+             C 365 110, 440 110, 465 110 
+             C 478 110, 483 260, 492 260 
+             C 501 260, 506 110, 520 110 
+             C 560 110, 665 110, 690 110 
+             C 700 110, 705 262, 715 262 
+             L 855 262 
+             C 865 262, 870 111, 882 110 
+             L 910 110"
+          fill="none" stroke="#0284c7" stroke-width="2.6" />
+
+    <!-- Annotations & Callout Boxes -->
+    <!-- 1. Sensor Glitch (x=175) -->
+    <g transform="translate(175, 192)">
+      <line x1="0" y1="0" x2="0" y2="40" stroke="#ef4444" stroke-width="1.2" />
+      <rect x="-65" y="40" width="130" height="38" fill="#fef2f2" stroke="#f87171" stroke-width="1" rx="4" />
+      <text x="0" y="53" font-size="8.5" font-weight="bold" fill="#991b1b" text-anchor="middle">Sensor Noise Spike</text>
+      <text x="0" y="65" font-size="7.5" fill="#991b1b" text-anchor="middle">Δt = 40 ms (&lt; 70 ms)</text>
+      <text x="0" y="75" font-size="7.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">[REJECTED: GLITCH]</text>
+    </g>
+
+    <!-- 2. Involuntary Reflex Blink (x=309) -->
+    <g transform="translate(309, 235)">
+      <line x1="0" y1="0" x2="0" y2="28" stroke="#f59e0b" stroke-width="1.2" />
+      <rect x="-70" y="28" width="140" height="38" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" rx="4" />
+      <text x="0" y="41" font-size="8.5" font-weight="bold" fill="#92400e" text-anchor="middle">Involuntary Reflex Blink</text>
+      <text x="0" y="53" font-size="7.5" fill="#92400e" text-anchor="middle">Δt = 140 ms (70–220 ms)</text>
+      <text x="0" y="63" font-size="7.5" font-weight="bold" fill="#b45309" text-anchor="middle">[REJECTED: NATURAL BLINK]</text>
+    </g>
+
+    <!-- 3. Intentional Selection Blink (x=492) -->
+    <g transform="translate(492, 260)">
+      <line x1="0" y1="0" x2="0" y2="-120" stroke="#16a34a" stroke-width="1.4" />
+      <rect x="-80" y="-170" width="160" height="48" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.4" rx="4" />
+      <text x="0" y="-154" font-size="9.5" font-weight="bold" fill="#166534" text-anchor="middle">Intentional Voluntary Blink</text>
+      <text x="0" y="-141" font-size="8" fill="#166534" text-anchor="middle">Δt = 360 ms (Window: 220–850 ms)</text>
+      <text x="0" y="-129" font-size="8.5" font-weight="bold" fill="#15803d" text-anchor="middle">★ SELECTION COMMITTED ★</text>
+    </g>
+
+    <!-- 4. Prolonged Closure / Rest (x=785) -->
+    <g transform="translate(785, 262)">
+      <line x1="0" y1="0" x2="0" y2="-95" stroke="#64748b" stroke-width="1.2" />
+      <rect x="-75" y="-140" width="150" height="42" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" rx="4" />
+      <text x="0" y="-126" font-size="8.5" font-weight="bold" fill="#334155" text-anchor="middle">Prolonged Resting Closure</text>
+      <text x="0" y="-114" font-size="7.5" fill="#334155" text-anchor="middle">Δt = 950 ms (&gt; 850 ms)</text>
+      <text x="0" y="-103" font-size="7.5" font-weight="bold" fill="#475569" text-anchor="middle">[SUPPRESSED: REST / SLEEP]</text>
+    </g>
+
+    <!-- Bottom Legend Banner (x: 75 to 910, y: 355 to 400) -->
+    <g transform="translate(75, 355)">
+      <rect x="0" y="0" width="835" height="45" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" rx="4" />
+
+      <line x1="20" y1="22" x2="45" y2="22" stroke="#0284c7" stroke-width="2.6" />
+      <text x="52" y="26" font-size="10" fill="#0f172a">Continuous Smoothed EAR (α=0.65)</text>
+
+      <line x1="250" y1="22" x2="275" y2="22" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3,2" />
+      <text x="282" y="26" font-size="10" fill="#0f172a">Closed Threshold (0.20)</text>
+
+      <line x1="430" y1="22" x2="455" y2="22" stroke="#15803d" stroke-width="1.6" stroke-dasharray="3,2" />
+      <text x="462" y="26" font-size="10" fill="#0f172a">Open Threshold (0.25)</text>
+
+      <rect x="600" y="14" width="22" height="16" fill="#fef3c7" stroke="#fbbf24" stroke-width="1" />
+      <text x="630" y="26" font-size="10" fill="#0f172a">Hysteresis Band (Δ = 0.05)</text>
+    </g>
+  </svg>
+  <div class="caption">
+    <strong>Figure 6:</strong> Temporal Eye Aspect Ratio (EAR) profile and state-machine classification dynamics. The system establishes an open-eye baseline (~0.31) and applies a 0.05 hysteresis band between closed (0.20) and open (0.25) thresholds. High-frequency sensor noise (&lt; 70 ms) and natural involuntary reflex blinks (70–220 ms) are automatically rejected. Voluntary intentional blinks within the 220–850 ms calibration window trigger selection commitment followed by a 350 ms refractory debounce period, while prolonged eyelid closures (&gt; 850 ms) are gracefully suppressed to prevent accidental commands during patient rest.
+  </div>
+</div>
+</body>
+</html>

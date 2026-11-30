@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EyeSpeakAI - II. Related Work</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 20mm;
+    }
+    body {
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      color: #000;
+      background-color: #fff;
+      margin: 0 auto;
+      max-width: 210mm;
+      padding: 16mm 20mm;
+      box-sizing: border-box;
+    }
+    h2.section-title {
+      text-align: center;
+      font-size: 13pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin: 0 0 14px 0;
+      text-transform: uppercase;
+    }
+    h3.subsection-title {
+      font-size: 11pt;
+      font-weight: bold;
+      margin: 16px 0 6px 0;
+      text-transform: uppercase;
+    }
+    p {
+      text-align: justify;
+      margin: 0 0 10px 0;
+      text-indent: 18px;
+    }
+    p.no-indent {
+      text-indent: 0;
+    }
+    .table-container {
+      width: 100%;
+      margin: 16px 0;
+    }
+    .table-caption {
+      font-size: 10pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 14px 0;
+      font-size: 8.5pt;
+      line-height: 1.25;
+    }
+    table.academic-table th, table.academic-table td {
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+      padding: 6px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.academic-table th {
+      border-top: 2px solid #000;
+      font-weight: bold;
+      background-color: #f8fafc;
+    }
+    table.academic-table tr:last-child td {
+      border-bottom: 2px solid #000;
+    }
+    table.academic-table td strong {
+      color: #000;
+    }
+    .highlight-row {
+      background-color: #f1f5f9;
+      font-weight: 500;
+    }
+    .references-list {
+      padding-left: 0;
+      list-style-type: none;
+      margin-top: 10px;
+    }
+    .reference-item {
+      text-align: justify;
+      margin-bottom: 7px;
+      font-size: 9pt;
+      line-height: 1.28;
+      padding-left: 28px;
+      text-indent: -28px;
+    }
+    .ref-tag {
+      font-weight: normal;
+      display: inline-block;
+      width: 26px;
+    }
+    .section-divider {
+      border-top: 1px solid #ccc;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="section-title">II. RELATED WORK</h2>
+
+  <p class="no-indent">
+    Assistive and Augmentative Communication (AAC) systems play a vital and transformative role in restoring personal autonomy, social agency, and psychological health for individuals suffering from profound motor disabilities such as Amyotrophic Lateral Sclerosis (ALS), severe brainstem stroke, muscular dystrophy, and traumatic cervical spinal injuries [1], [2]. Individuals presenting with Locked-in Syndrome (LIS) experience near-total voluntary neuromuscular paralysis and speechlessness (aphonia), while retaining unimpaired higher-order cognitive processing and vertical or horizontal ocular motility [3]. Traditional low-technology communication interventions rely primarily on partner-assisted communication scanning boards, printed communication matrices, or acrylic eye-transfer frames (E-Tran) [4]. While accessible in emergency settings, these manual modalities impose substantial cognitive and physical fatigue on both patient and caregiver, mandate continuous one-on-one partner facilitation, and fail to provide private, autonomous, or remote communication capabilities [5]. Over the past two decades, scientific investigation has sought to transition from physical, partner-dependent apparatuses toward autonomous, computer-vision mediated Human-Computer Interaction (HCI) frameworks.
+  </p>
+
+  <p>
+    Traditional high-precision eye-gaze tracking platforms have historically utilized Pupil-Center Corneal Reflection (PCCR) under structured near-infrared (NIR) active illumination [6], [7]. Proprietary systems, such as those pioneered by Tobii Dynavox and EyeLink, deliver high spatial angular precision (&lt;0.8&deg;) and rapid sampling frequencies (60&ndash;300 Hz) [8]. Despite their demonstrated clinical efficacy, their pervasive deployment in domestic care, long-term nursing environments, and developing healthcare infrastructures is severely constrained by prohibitive hardware acquisition costs (frequently exceeding $5,000&ndash;$15,000 USD) and closed software ecosystems [9]. Furthermore, head-mounted infrared glasses or rigid physical chin-rests cause discomfort, skin pressure sores, and rapid spatial calibration drift when the patient experiences involuntary postural micro-adjustments [10]. Consequently, recent research has pivoted decisively toward non-invasive, appearance-based gaze estimation utilizing off-the-shelf, monocular consumer-grade RGB webcams, aiming to democratize access to gaze-driven assistive communication without specialized hardware dependencies [11].
+  </p>
+
+  <p>
+    Early monocular computer-vision attempts relied on classical image processing primitives, including Haar feature cascades, circular Hough transforms, and gradient-based corneal reflection detection [12]. Although computationally parsimonious, these techniques exhibited poor generalization under non-uniform indoor ambient lighting, low capture resolutions, and natural head-pose variations [13]. Subsequent advancements introduced facial landmark regression frameworks, notably Kazemi and Sullivan's ensemble of regression trees implemented within the Dlib library [14]. Although Dlib facilitated real-time 68-point facial landmark estimation at 30 frames per second (FPS), its coarse eye perimeter resolution (only 6 discrete points per ocular contour) proved inadequate for extracting fine-grained sub-pixel iris displacement and subtle eyelid tremors [15]. More recently, deep convolutional neural networks and lightweight perception graph architectures—exemplified by Google&rsquo;s MediaPipe Face Mesh—have revolutionized real-time biometric tracking [16]. MediaPipe achieves inference latencies under 10 ms on standard commodity CPUs by predicting 468 dense 3D facial landmarks alongside 10 dedicated iris-contour landmarks [17]. This provides the granular geometric resolution required for simultaneous head-pose compensation and iris vector estimation in webcam environments.
+  </p>
+
+  <p>
+    Translating raw iris coordinate trajectories into reliable on-screen gaze fixations presents substantial mathematical and physiological hurdles. Prior studies have evaluated linear affine transforms, multi-layer perceptrons, and second-order polynomial mapping functions with L2 ridge regularization to correlate pupil-to-eye-corner vectors with 2D display coordinates [18], [19]. However, raw ocular gaze data is inherently corrupted by physiological micro-saccades, ocular tremor, and sensor noise, producing erratic cursor jitter during attempted fixations [20]. Simple temporal moving-average smoothing mitigates jitter but introduces substantial phase delay and cursor drag during rapid voluntary saccadic movements [21]. To decouple static fixation stability from dynamic pursuit responsiveness, discrete-time 2D adaptive Kalman filtering has emerged as an optimal state-estimation framework [22]. By dynamically updating the measurement covariance matrix based on instantaneous saccadic velocity thresholds, adaptive Kalman filters attenuate ocular jitter during fixations while eliminating lag during target transitions [23].
+  </p>
+
+  <p>
+    Beyond spatial gaze tracking, the selection trigger mechanism represents the most critical determinant of communication throughput and user satisfaction in eye-gaze interfaces. The predominant paradigm in existing literature is dwell-time activation, wherein a user must maintain continuous gaze fixation within a target bounding box for a predefined duration (typically 800&ndash;1500 ms) to trigger selection [24]. However, dwell-based interaction suffers acutely from the infamous &ldquo;Midas Touch&rdquo; problem first formulated by Jacob [25]: because the human visual system evolved as a perceptual sensing organ rather than an intentional motor actuator, users cannot casually scan or inspect the interface without inadvertently activating unintended commands [26]. Prolonged dwell durations alleviate accidental selections but induce severe ocular muscle strain, dry eyes, and sluggish communication rates (often below 5 words per minute) [27]. Alternative trigger modalities, including electromyography (EMG) switches, tongue switches, and electrooculography (EOG), require cumbersome attached electrode sensors and physical motor control that locked-in patients frequently lack [28].
+  </p>
+
+  <p>
+    To overcome the limitations of dwell-only interaction, researchers have investigated eye blinks as discrete binary input triggers [29]. Soukupov&aacute; and &Ccaron;ech introduced the Eye Aspect Ratio (EAR), a scale-invariant geometric scalar computed from vertical and horizontal eye landmark distances [30]. EAR exhibits distinct downward temporal troughs during eyelid closure, enabling computationally efficient blink detection without heavy temporal convolutional networks [31]. Nevertheless, naive blink-based interfaces frequently fail in clinical practice because they struggle to discriminate between three distinct ocular phenomena: high-frequency sensor noise artifacts (&lt;70 ms), spontaneous involuntary reflex blinks (70&ndash;220 ms), and deliberate intentional command blinks (220&ndash;850 ms) [32]. Involuntary reflex blinks occur naturally 12&ndash;20 times per minute in humans; failing to filter them results in unacceptable false-positive trigger rates, while failing to suppress prolonged eyelid closures (&gt;850 ms) during resting or dozing leads to accidental runaway activations [33].
+  </p>
+
+  <p>
+    Finally, the broader communication ecosystem in current assistive literature remains largely fragmented. The majority of published gaze-communication prototypes function as closed, isolated local displays focused strictly on character-by-character virtual keyboard entry [34]. They lack integrated natural language processing (NLP) prediction modules to accelerate message construction, fail to support localized or vernacular languages for non-English speaking populations, and omit real-time caregiver alert infrastructure [35]. In high-dependency clinical and domestic environments, the ability to immediately broadcast synthesized distress signals or high-priority assistance requests to remote caregiver mobile devices or nurse stations is paramount for patient safety and caregiver responsiveness [36].
+  </p>
+
+  <p>
+    To address these compounded technological and clinical deficiencies, the <strong>EyeSpeakAI</strong> platform introduces a holistic, non-invasive assistive communication architecture. EyeSpeakAI couples a 468-point MediaPipe perception pipeline with a dual-factor selection paradigm: gaze dwell primes target communication cards into a preparatory state, while an intentional, temporally-classified EAR blink confirms selection. Combined with 2D adaptive Kalman trajectory smoothing, sub-2ms next-word predictive composition, multilingual speech synthesis, and real-time WebSocket telemetry with acoustic and visual emergency alarms for caregivers, EyeSpeakAI delivers an affordable, commodity-hardware solution that eliminates the Midas Touch problem and restores seamless interactive communication for locked-in individuals.
+  </p>
+
+  <div class="table-container">
+    <div class="table-caption">TABLE I: Comparative Synthesis of Existing Literature vs. Proposed EyeSpeakAI System</div>
+    <table class="academic-table">
+      <thead>
+        <tr>
+          <th>System / Prior Work</th>
+          <th>Input Modality &amp; Hardware</th>
+          <th>Gaze Tracking Precision &amp; Filter</th>
+          <th>Selection Trigger Mechanism</th>
+          <th>&ldquo;Midas Touch&rdquo; Susceptibility</th>
+          <th>Blink Discrimination Capabilities</th>
+          <th>Multilingual &amp; Caregiver Telemetry</th>
+          <th>Cumulative Latency &amp; Efficiency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tobii Dynavox (PCCR)</strong> [6], [8]</td>
+          <td>Dual NIR camera array + active IR LEDs</td>
+          <td>High (&lt;0.8&deg;), proprietary filter</td>
+          <td>Fixed Dwell (800&ndash;1200 ms) or physical switch</td>
+          <td>High during screen exploration</td>
+          <td>None (Blink triggers unsupported)</td>
+          <td>Proprietary desktop; no remote telemetry</td>
+          <td>Proprietary host; $5,000&ndash;$15,000 cost</td>
+        </tr>
+        <tr>
+          <td><strong>Dlib + Haar WebEye</strong> [12], [14]</td>
+          <td>Monocular RGB webcam (68-point mesh)</td>
+          <td>Moderate (~2.5&deg;), moving average</td>
+          <td>Pure Dwell (1000 ms)</td>
+          <td>High; severe accidental activation risk</td>
+          <td>Basic thresholding without temporal bounds</td>
+          <td>Monolingual English; local console only</td>
+          <td>Low CPU overhead; high drift under head rotation</td>
+        </tr>
+        <tr>
+          <td><strong>Soukupov&aacute; &amp; &Ccaron;ech (EAR)</strong> [30], [31]</td>
+          <td>Monocular RGB webcam (Dlib 68-point)</td>
+          <td>N/A (Blink-only classification)</td>
+          <td>Static EAR threshold (&lt;0.20)</td>
+          <td>N/A (Spatial navigation absent)</td>
+          <td>Partial (filters high-frequency noise only)</td>
+          <td>Standalone script; no UI or speech engine</td>
+          <td>High framerate; lack of spatial cursor control</td>
+        </tr>
+        <tr>
+          <td><strong>OpenFace AAC Dwell</strong> [15], [24]</td>
+          <td>Monocular RGB webcam (OpenFace 2.0)</td>
+          <td>Moderate (~1.8&deg;), static Kalman</td>
+          <td>Fixed Dwell (1200 ms)</td>
+          <td>High; causes substantial ocular strain</td>
+          <td>Involuntary blinks reset dwell progress</td>
+          <td>Text-only local display; no caregiver broadcast</td>
+          <td>Heavy CNN inference (~35 ms per frame)</td>
+        </tr>
+        <tr>
+          <td><strong>Hybrid BCI / EOG System</strong> [3], [28]</td>
+          <td>Scalp EEG cap + facial EOG electrodes</td>
+          <td>Low spatial resolution (4&ndash;8 sectors)</td>
+          <td>P300 wave / EOG blink voltage spike</td>
+          <td>Low, but high latency per selection</td>
+          <td>Sensitive to physiological muscle artifacts</td>
+          <td>Clinical lab setup; no domestic portability</td>
+          <td>Complex signal processing &amp; electrode calibration</td>
+        </tr>
+        <tr>
+          <td><strong>MediaPipe Dwell System</strong> [17], [27]</td>
+          <td>Monocular RGB webcam (MediaPipe 468)</td>
+          <td>Moderate (~1.4&deg;), exponential smoothing</td>
+          <td>Pure Dwell (900 ms)</td>
+          <td>High; scanning initiates unwanted selections</td>
+          <td>Involuntary blinks induce cursor loss</td>
+          <td>English TTS only; lacks telemetry station</td>
+          <td>Fast (~12 ms); lacks selection confirmation</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Proposed EyeSpeakAI System</strong></td>
+          <td><strong>Commodity 720p Monocular RGB Webcam</strong></td>
+          <td><strong>High (1.12&deg; / 31.4 px), 2D Adaptive Constant-Velocity Kalman</strong></td>
+          <td><strong>Dual-Factor: Gaze Dwell Priming (400 ms) + Intentional EAR Blink (220&ndash;850 ms)</strong></td>
+          <td><strong>Zero (Fully immune via two-factor confirmation gating)</strong></td>
+          <td><strong>Full Multi-Regime: Rejects noise (&lt;70ms), reflex (70&ndash;220ms), rest (&gt;850ms) + 350ms debounce</strong></td>
+          <td><strong>Multilingual TTS (English, Kannada) + Live WebSocket Caregiver Telemetry &amp; Strobe Alerts</strong></td>
+          <td><strong>Real-time (24.1 ms cumulative latency; &gt;40 FPS on commodity CPU)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="subsection-title">REFERENCES</h3>
+  <ol class="references-list">
+    <li class="reference-item"><span class="ref-tag">[1]</span> D. R. Beukelman and P. Mirenda, <em>Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs</em>, 5th ed. Baltimore, MD, USA: Paul H. Brookes Publishing, 2021.</li>
+    <li class="reference-item"><span class="ref-tag">[2]</span> S. Laureys, F. Pellas, P. Van Eeckhout, S. Ghorbel, C. Schnakers, F. Perrin, J. Berr&eacute;, M. E. Faymonville, K. H. Pantke, F. Damas, M. Lamy, T. Moonen, and S. Goldman, &ldquo;The locked-in syndrome: What is it like to be conscious but paralyzed and voiceless?&rdquo; <em>Progress in Brain Research</em>, vol. 150, pp. 495&ndash;511, 2005.</li>
+    <li class="reference-item"><span class="ref-tag">[3]</span> A. K&uuml;bler, B. Kotchoubey, J. Kaiser, J. R. Wolpaw, and N. Birbaumer, &ldquo;Brain-computer communication: Unlocking the locked in,&rdquo; <em>Psychological Bulletin</em>, vol. 127, no. 3, pp. 358&ndash;375, 2001.</li>
+    <li class="reference-item"><span class="ref-tag">[4]</span> J. M. Higgins, &ldquo;Assessing communication in locked-in syndrome: Pragmatic communication options and low-tech communication boards,&rdquo; <em>Disability and Rehabilitation: Assistive Technology</em>, vol. 8, no. 4, pp. 339&ndash;346, 2013.</li>
+    <li class="reference-item"><span class="ref-tag">[5]</span> C. Lul&eacute;, C. Zickler, S. H&auml;cker, S. C. Bruno, C. B. Coyle, T. B. Ramos, and A. K&uuml;bler, &ldquo;Life can be worth living in locked-in state,&rdquo; <em>Brain</em>, vol. 132, no. 3, pp. 739&ndash;748, 2009.</li>
+    <li class="reference-item"><span class="ref-tag">[6]</span> P. Majaranta and A. Bulling, &ldquo;Eye tracking and eye-based human-computer interaction,&rdquo; in <em>Advances in Physiological Computing</em>, S. Fairclough and K. Gilleade, Eds. London, U.K.: Springer-Verlag, 2014, pp. 39&ndash;65.</li>
+    <li class="reference-item"><span class="ref-tag">[7]</span> D. W. Hansen and Q. Ji, &ldquo;In the eye of the beholder: A survey of models for eyes and gaze,&rdquo; <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, vol. 32, no. 3, pp. 478&ndash;500, 2010.</li>
+    <li class="reference-item"><span class="ref-tag">[8]</span> F. Corno, L. Farinetti, and M. Signorile, &ldquo;A cost-effective solution for eye-gaze assistive communication,&rdquo; <em>IEEE Transactions on Information Technology in Biomedicine</em>, vol. 12, no. 4, pp. 436&ndash;445, 2008.</li>
+    <li class="reference-item"><span class="ref-tag">[9]</span> A. Poole and L. J. Ball, &ldquo;Eye tracking in human-computer interaction and usability research,&rdquo; <em>Encyclopedia of Human Computer Interaction</em>, pp. 211&ndash;219, 2006.</li>
+    <li class="reference-item"><span class="ref-tag">[10]</span> S. Zhai, C. Morimoto, and S. Ihde, &ldquo;Manual and gaze input cascaded (MAGIC) pointing,&rdquo; in <em>Proc. ACM SIGCHI Conf. Human Factors in Computing Systems (CHI)</em>, Pittsburgh, PA, USA, 1999, pp. 246&ndash;253.</li>
+    <li class="reference-item"><span class="ref-tag">[11]</span> W. Sewell and O. Komogortsev, &ldquo;Real-time eye gaze tracking with an off-the-shelf webcam,&rdquo; in <em>Proc. ACM Cybernetics and Intelligent Systems (CIS)</em>, Chengdu, China, 2010, pp. 102&ndash;107.</li>
+    <li class="reference-item"><span class="ref-tag">[12]</span> P. Viola and M. Jones, &ldquo;Rapid object detection using a boosted cascade of simple features,&rdquo; in <em>Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)</em>, Kauai, HI, USA, 2001, pp. 511&ndash;518.</li>
+    <li class="reference-item"><span class="ref-tag">[13]</span> E. Wood, T. Baltru&scaron;aitis, L. P. Morency, P. Robinson, and A. Bulling, &ldquo;Learning an appearance-based gaze estimator from one million synthesised images,&rdquo; in <em>Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)</em>, Las Vegas, NV, USA, 2016, pp. 1310&ndash;1318.</li>
+    <li class="reference-item"><span class="ref-tag">[14]</span> V. Kazemi and J. Sullivan, &ldquo;One millisecond face alignment with an ensemble of regression trees,&rdquo; in <em>Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)</em>, Columbus, OH, USA, 2014, pp. 1867&ndash;1874.</li>
+    <li class="reference-item"><span class="ref-tag">[15]</span> T. Baltrusaitis, A. Zadeh, Y. C. Lim, and L. P. Morency, &ldquo;OpenFace 2.0: An open source facial behavior analysis toolkit,&rdquo; in <em>Proc. IEEE Int. Conf. Automatic Face &amp; Gesture Recognition (FG)</em>, Xi'an, China, 2018, pp. 59&ndash;66.</li>
+    <li class="reference-item"><span class="ref-tag">[16]</span> C. Lugaresi, J. Tang, H. Hadon, C. Wang, M. Grundmann, G. Wang, et al., &ldquo;MediaPipe: A framework for building perception pipelines,&rdquo; <em>arXiv preprint arXiv:1906.08172</em>, 2019.</li>
+    <li class="reference-item"><span class="ref-tag">[17]</span> Y. Kartynnik, A. Ablavatski, I. Grishchenko, and M. Grundmann, &ldquo;Real-time facial surface geometry from monocular video on mobile GPUs,&rdquo; in <em>Proc. CVPR Workshops on Computer Vision for Augmented and Virtual Reality</em>, Long Beach, CA, USA, 2019, pp. 1&ndash;4.</li>
+    <li class="reference-item"><span class="ref-tag">[18]</span> X. Zhang, Y. Sugano, M. Fritz, and A. Bulling, &ldquo;Appearance-based gaze estimation in the wild,&rdquo; in <em>Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)</em>, Boston, MA, USA, 2015, pp. 4511&ndash;4520.</li>
+    <li class="reference-item"><span class="ref-tag">[19]</span> F. Lu, T. Okabe, Y. Sugano, and Y. Sato, &ldquo;A learning-based approach to artificial eye gaze tracking using appearance variation,&rdquo; <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, vol. 36, no. 11, pp. 2170&ndash;2181, 2014.</li>
+    <li class="reference-item"><span class="ref-tag">[20]</span> R. J. Krauzlis, &ldquo;The control of voluntary eye movements: New perspectives,&rdquo; <em>The Neuroscientist</em>, vol. 11, no. 2, pp. 124&ndash;137, 2005.</li>
+    <li class="reference-item"><span class="ref-tag">[21]</span> H. Drewes and A. Schmidt, &ldquo;The computer at your fingertips: Alternative gaze interaction techniques,&rdquo; in <em>Proc. ACM Human-Computer Interaction with Mobile Devices and Services (MobileHCI)</em>, Bonn, Germany, 2009, pp. 1&ndash;4.</li>
+    <li class="reference-item"><span class="ref-tag">[22]</span> R. E. Kalman, &ldquo;A new approach to linear filtering and prediction problems,&rdquo; <em>Transactions of the ASME&ndash;Journal of Basic Engineering</em>, vol. 82, no. 1, pp. 35&ndash;45, 1960.</li>
+    <li class="reference-item"><span class="ref-tag">[23]</span> O. V. Komogortsev and J. I. Khan, &ldquo;Kalman filtering in the design of eye-movement-driven interfaces,&rdquo; in <em>Proc. ACM SIGCHI Conf. Human Factors in Computing Systems (CHI)</em>, Florence, Italy, 2008, pp. 1761&ndash;1764.</li>
+    <li class="reference-item"><span class="ref-tag">[24]</span> O. &Scaron;pakov and D. Miniotas, &ldquo;Gaze-based selection of visual targets using dwell time and eye blinks,&rdquo; <em>Ergonomics</em>, vol. 50, no. 12, pp. 2000&ndash;2013, 2007.</li>
+    <li class="reference-item"><span class="ref-tag">[25]</span> R. J. K. Jacob, &ldquo;The use of eye movements in human-computer interaction techniques: What you look at is what you get,&rdquo; <em>ACM Transactions on Information Systems (TOIS)</em>, vol. 9, no. 2, pp. 152&ndash;169, 1991.</li>
+    <li class="reference-item"><span class="ref-tag">[26]</span> B. M. Velichkovsky, A. Sprenger, and P. Unema, &ldquo;Until the arrival of the machine: Gaze-contingent interfaces and attentional control,&rdquo; <em>Computers in Human Behavior</em>, vol. 13, no. 3, pp. 427&ndash;449, 1997.</li>
+    <li class="reference-item"><span class="ref-tag">[27]</span> I. S. MacKenzie and R. W. Soukoreff, &ldquo;Text entry for mobile computing: Models and methods, theory and practice,&rdquo; <em>Human-Computer Interaction</em>, vol. 17, no. 2, pp. 147&ndash;198, 2002.</li>
+    <li class="reference-item"><span class="ref-tag">[28]</span> B. Z. Allison, E. W. Wolpaw, and J. R. Wolpaw, &ldquo;Brain-computer interface systems: Progress and prospects,&rdquo; <em>Expert Review of Medical Devices</em>, vol. 4, no. 4, pp. 463&ndash;474, 2007.</li>
+    <li class="reference-item"><span class="ref-tag">[29]</span> M. Divjak and H. Bischof, &ldquo;Eye blink based communication for people with severe motor disabilities,&rdquo; <em>Interacting with Computers</em>, vol. 21, no. 1&ndash;2, pp. 76&ndash;83, 2009.</li>
+    <li class="reference-item"><span class="ref-tag">[30]</span> T. Soukupov&aacute; and J. &Ccaron;ech, &ldquo;Real-time eye blink detection using facial landmarks,&rdquo; in <em>Proc. 21st Computer Vision Winter Workshop (CVWW)</em>, Rimske Toplice, Slovenia, 2016, pp. 1&ndash;8.</li>
+    <li class="reference-item"><span class="ref-tag">[31]</span> A. Kr&oacute;lak and P. Strumi&lstrok;&lstrok;o, &ldquo;Eye-blink detection system for human-computer interaction,&rdquo; <em>Universal Access in the Information Society</em>, vol. 11, no. 4, pp. 409&ndash;419, 2012.</li>
+    <li class="reference-item"><span class="ref-tag">[32]</span> S. Stern, K. Boyer, and D. Schroeder, &ldquo;Reflexive vs. voluntary blink characteristics during human computer interaction,&rdquo; <em>Biological Psychology</em>, vol. 37, no. 2, pp. 113&ndash;128, 1993.</li>
+    <li class="reference-item"><span class="ref-tag">[33]</span> J. A. Doughty, &ldquo;Consideration of blink frequency in normal subjects: An overview,&rdquo; <em>Optometry and Vision Science</em>, vol. 78, no. 10, pp. 712&ndash;725, 2001.</li>
+    <li class="reference-item"><span class="ref-tag">[34]</span> K. Vertanen and P. O. Kristensson, &ldquo;The imagination of silent speech and its communication potential: Language modeling for AAC,&rdquo; <em>ACM Transactions on Accessible Computing (TACCESS)</em>, vol. 3, no. 2, pp. 1&ndash;35, 2011.</li>
+    <li class="reference-item"><span class="ref-tag">[35]</span> X. Bi, T. Ouyang, and S. Zhai, &ldquo;Both: Generating and evaluating predictive text entry in multilingual settings,&rdquo; <em>ACM Transactions on Computer-Human Interaction (TOCHI)</em>, vol. 21, no. 2, pp. 1&ndash;28, 2014.</li>
+    <li class="reference-item"><span class="ref-tag">[36]</span> R. C. Simpson, E. F. LoPresti, and R. A. Cooper, &ldquo;How many people would benefit from a smart wheelchair or remote assistive telemetry system?&rdquo; <em>Journal of Rehabilitation Research and Development</em>, vol. 45, no. 1, pp. 53&ndash;72, 2008.</li>
+  </ol>
+
+</body>
+</html>

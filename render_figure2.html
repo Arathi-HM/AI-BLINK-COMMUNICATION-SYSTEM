@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: "Times New Roman", Times, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 540px;
+  }
+  svg {
+    width: 540px;
+    height: 570px;
+    background: #fff;
+  }
+  .frame { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+  .box { fill: #ffffff; stroke: #000000; stroke-width: 1.2; rx: 4; ry: 4; }
+  .subframe { fill: #ffffff; stroke: #000000; stroke-width: 1; }
+  .diamond { fill: #ffffff; stroke: #000000; stroke-width: 1.2; }
+  .arrow { stroke: #000000; stroke-width: 1.2; fill: none; marker-end: url(#ah); }
+  .arrow-nohead { stroke: #000000; stroke-width: 1.2; fill: none; }
+  .lbl { font-family: "Times New Roman", Times, serif; font-size: 11px; font-weight: bold; fill: #000000; }
+  .branch-hdr { font-family: "Times New Roman", Times, serif; font-size: 12px; font-weight: bold; fill: #000000; text-anchor: middle; }
+  .caption {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+    color: #000;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg viewBox="0 0 540 560">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+      </marker>
+    </defs>
+    <rect x="10" y="10" width="520" height="540" class="frame" />
+
+    <!-- Top Step 1 -->
+    <rect x="135" y="24" width="270" height="26" class="box" />
+    <text x="270" y="41" font-size="12" text-anchor="middle">Capture RGB Video Frame from Webcam</text>
+    <path d="M 270 50 L 270 64" class="arrow" />
+
+    <!-- Top Step 2 -->
+    <rect x="155" y="64" width="230" height="24" class="box" />
+    <text x="270" y="80" font-size="12" text-anchor="middle">Frame Preprocessing</text>
+    <path d="M 270 88 L 270 102" class="arrow" />
+
+    <!-- Top Step 3 -->
+    <rect x="120" y="102" width="300" height="26" class="box" />
+    <text x="270" y="119" font-size="11.5" text-anchor="middle">MediaPipe FaceLandmarker (468 Face & Iris Points)</text>
+
+    <!-- Fork to Branches A & B -->
+    <path d="M 270 128 L 270 142" class="arrow-nohead" />
+    <path d="M 270 142 L 145 142 L 145 156" class="arrow" />
+    <path d="M 270 142 L 395 142 L 395 156" class="arrow" />
+
+    <!-- Branch A: Gaze Processing Box -->
+    <rect x="30" y="156" width="230" height="185" class="subframe" />
+    <text x="145" y="174" class="branch-hdr">Gaze Processing</text>
+    
+    <rect x="42" y="184" width="206" height="22" class="box" />
+    <text x="145" y="199" font-size="11" text-anchor="middle">Iris Coordinate Mapping</text>
+    <path d="M 145 206 L 145 216" class="arrow" />
+
+    <rect x="42" y="216" width="206" height="22" class="box" />
+    <text x="145" y="231" font-size="11" text-anchor="middle">2D Adaptive Kalman Smoothing</text>
+    <path d="M 145 238 L 145 248" class="arrow" />
+
+    <rect x="42" y="248" width="206" height="22" class="box" />
+    <text x="145" y="263" font-size="11" text-anchor="middle">Screen Gaze Coordinates</text>
+    <path d="M 145 270 L 145 280" class="arrow" />
+
+    <rect x="42" y="280" width="206" height="22" class="box" />
+    <text x="145" y="295" font-size="11" text-anchor="middle">Card Collision & Gaze Dwell</text>
+    <path d="M 145 302 L 145 310" class="arrow" />
+
+    <rect x="42" y="310" width="206" height="22" class="box" style="stroke-width:1.5;" />
+    <text x="145" y="325" font-size="11" font-weight="bold" text-anchor="middle">READY State (Highlighted)</text>
+
+    <!-- Branch B: Blink Processing Box -->
+    <rect x="280" y="156" width="230" height="140" class="subframe" />
+    <text x="395" y="174" class="branch-hdr">Blink Processing</text>
+
+    <rect x="292" y="184" width="206" height="22" class="box" />
+    <text x="395" y="199" font-size="11" text-anchor="middle">Eye Aspect Ratio (EAR) Math</text>
+    <path d="M 395 206 L 395 218" class="arrow" />
+
+    <rect x="292" y="218" width="206" height="22" class="box" />
+    <text x="395" y="233" font-size="11" text-anchor="middle">Dual-Threshold Hysteresis Check</text>
+    <path d="M 395 240 L 395 252" class="arrow" />
+
+    <rect x="292" y="252" width="206" height="22" class="box" />
+    <text x="395" y="267" font-size="11" text-anchor="middle">Blink Duration Validation</text>
+
+    <!-- Path connecting Gaze READY state and Blink to Decision -->
+    <!-- Gaze path leads down to decision top-left -->
+    <path d="M 145 332 L 145 356 L 270 356" class="arrow" />
+    <!-- Blink path leads down to decision top-right -->
+    <path d="M 395 274 L 395 356 L 270 356" class="arrow-nohead" />
+
+    <!-- Decision Diamond -->
+    <polygon points="270,366 405,394 270,422 135,394" class="diamond" />
+    <text x="270" y="388" font-size="11" text-anchor="middle">Card READY & Intentional Blink</text>
+    <text x="270" y="402" font-size="11" text-anchor="middle">Validated (220–850 ms)?</text>
+
+    <!-- Branch No: Reject / continue loop -->
+    <path d="M 405 394 L 500 394 L 500 195 L 498 195" class="arrow" />
+    <text x="445" y="387" class="lbl">No (Reject)</text>
+
+    <!-- Branch Yes: Downward -->
+    <path d="M 270 422 L 270 442" class="arrow" />
+    <text x="282" y="434" class="lbl">Yes</text>
+
+    <!-- Confirm Selection -->
+    <rect x="135" y="442" width="270" height="24" class="box" />
+    <text x="270" y="458" font-size="11.5" text-anchor="middle">Confirm Selection (Item in READY State)</text>
+    <path d="M 270 466 L 270 478" class="arrow" />
+
+    <!-- Commit Selection -->
+    <rect x="135" y="478" width="270" height="24" class="box" />
+    <text x="270" y="494" font-size="11.5" text-anchor="middle">Commit Selection to Message Buffer</text>
+    <path d="M 270 502 L 270 514" class="arrow" />
+
+    <!-- Output -->
+    <rect x="135" y="514" width="270" height="24" class="box" />
+    <text x="270" y="530" font-size="11.5" text-anchor="middle">Output Selected Character or Phrase</text>
+  </svg>
+  <div class="caption">
+    <strong>Figure 2:</strong> Eye tracking and intentional blink detection workflow.
+  </div>
+</div>
+</body>
+</html>

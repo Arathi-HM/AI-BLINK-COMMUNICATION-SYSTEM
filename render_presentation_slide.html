@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f8fafc;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 80px;
+    color: #0f172a;
+    overflow: hidden;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 24px;
+  }
+  .title-group h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: -0.5px;
+  }
+  .title-group p {
+    font-size: 20px;
+    color: #64748b;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .tag {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .stages-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin: 40px 0;
+    align-items: stretch;
+  }
+
+  .stage-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .stage-card.accent-1 { border-top: 6px solid #3b82f6; }
+  .stage-card.accent-2 { border-top: 6px solid #8b5cf6; }
+  .stage-card.accent-3 { border-top: 6px solid #f59e0b; }
+  .stage-card.accent-4 { border-top: 6px solid #10b981; }
+
+  .stage-num {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .accent-1 .stage-num { color: #2563eb; }
+  .accent-2 .stage-num { color: #7c3aed; }
+  .accent-3 .stage-num { color: #d97706; }
+  .accent-4 .stage-num { color: #059669; }
+
+  .stage-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .step-item {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #334155;
+    position: relative;
+  }
+  .step-item strong {
+    color: #0f172a;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 16px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+
+  .sub-branch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sub-branch {
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+  }
+  .sub-gaze {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+  }
+  .sub-blink {
+    background: #faf5ff;
+    border: 1px solid #e9d5ff;
+  }
+  .sub-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sub-gaze .sub-title { color: #1d4ed8; }
+  .sub-blink .sub-title { color: #6d28d9; }
+
+  .flow-indicator {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 40px;
+    margin-top: 10px;
+  }
+  .indicator-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .circle-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .dot-1 { background: #3b82f6; }
+  .dot-2 { background: #8b5cf6; }
+  .dot-3 { background: #f59e0b; }
+  .dot-4 { background: #10b981; }
+
+  .indicator-arrow {
+    font-size: 22px;
+    color: #cbd5e1;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Title Bar -->
+  <div class="header">
+    <div class="title-group">
+      <h1>EyeSpeakAI — System Methodology &amp; Processing Pipeline</h1>
+      <p>Assistive Communication Framework with Two-Factor Intentional Selection</p>
+    </div>
+    <div class="tag">Architecture &amp; Methodology</div>
+  </div>
+
+  <!-- 4 Primary Pipeline Stages -->
+  <div class="stages-container">
+    
+    <!-- Stage 1 -->
+    <div class="stage-card accent-1">
+      <div class="stage-num">Stage 01</div>
+      <div class="stage-title">Vision Sensing &amp; Landmark Extraction</div>
+      <div class="step-list">
+        <div class="step-item">
+          <strong>RGB Monocular Webcam</strong>
+          Real-time frame ingestion at 30 FPS using non-blocking background camera threads.
+          <div class="badge badge-blue">Standard Hardware</div>
+        </div>
+        <div class="step-item">
+          <strong>Frame Preprocessing</strong>
+          Adaptive contrast normalization and frame scaling.
+        </div>
+        <div class="step-item">
+          <strong>MediaPipe FaceLandmarker</strong>
+          Extracts 468 3D facial landmarks and 10 iris boundary contour points.
+          <div class="badge badge-blue">Sub-10ms Inference</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="stage-card accent-2">
+      <div class="stage-num">Stage 02</div>
+      <div class="stage-title">Dual Tracking Subsystems</div>
+      <div class="step-list">
+        <div class="sub-branch-group">
+          <!-- Gaze Branch -->
+          <div class="sub-branch sub-gaze">
+            <div class="sub-title">
+              <span>Branch A: Gaze Tracking</span>
+              <span class="badge badge-blue">Spatial</span>
+            </div>
+            Iris vectors mapped to screen with <strong>2D Adaptive Kalman Filter</strong> for micro-jitter suppression.
+          </div>
+          <!-- Blink Branch -->
+          <div class="sub-branch sub-blink">
+            <div class="sub-title">
+              <span>Branch B: Blink Engine</span>
+              <span class="badge badge-purple">Temporal</span>
+            </div>
+            Calculates <strong>Eye Aspect Ratio (EAR)</strong>. Filters involuntary twitches (&lt;220ms) and resting closures (&gt;850ms).
+          </div>
+        </div>
+        <div class="step-item" style="margin-top: 4px;">
+          <strong>Fixation Stability Guard</strong>
+          Determines user gaze dwell and target collision in real time.
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="stage-card accent-3">
+      <div class="stage-num">Stage 03</div>
+      <div class="stage-title">Two-Factor Intentional Selection</div>
+      <div class="step-list">
+        <div class="step-item">
+          <strong>Factor 1: Gaze Dwell Priming</strong>
+          Fixating cursor on target card for <strong>400 ms</strong> primes the card into <strong>READY</strong> state.
+          <div class="badge badge-amber">Accidental Gaze Immune</div>
+        </div>
+        <div class="step-item">
+          <strong>Factor 2: Voluntary Blink Trigger</strong>
+          Selection commits only when user executes an intentional blink between <strong>220–850 ms</strong>.
+          <br><div class="badge badge-amber">Debounce: 350 ms</div>
+        </div>
+        <div class="step-item">
+          <strong>Selection Commitment</strong>
+          Confirms letter, emoji, or quick-phrase token into the central message buffer.
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 4 -->
+    <div class="stage-card accent-4">
+      <div class="stage-num">Stage 04</div>
+      <div class="stage-title">Composition &amp; Multimodal Output</div>
+      <div class="step-list">
+        <div class="step-item">
+          <strong>Message Composition &amp; Prediction</strong>
+          Dynamic token buffer with sub-2ms next-word predictive suggestions.
+          <div class="badge badge-green">Sub-2ms Suggestions</div>
+        </div>
+        <div class="step-item">
+          <strong>Multilingual Speech Synthesis</strong>
+          Real-time vocalization supporting English, Kannada, and localized TTS speech queues.
+          <div class="badge badge-green">Multilingual TTS</div>
+        </div>
+        <div class="step-item">
+          <strong>Caregiver Telemetry Hub</strong>
+          Broadcasts live message stream and instant high-priority emergency strobe alerts via WebSockets.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Visual Connector Bar -->
+  <div>
+    <div class="flow-indicator">
+      <div class="indicator-step">
+        <div class="circle-dot dot-1">1</div>
+        <span>Video Ingestion &amp; Face Mesh</span>
+      </div>
+      <div class="indicator-arrow">&rarr;</div>
+      <div class="indicator-step">
+        <div class="circle-dot dot-2">2</div>
+        <span>Kalman Gaze + EAR Blink Filter</span>
+      </div>
+      <div class="indicator-arrow">&rarr;</div>
+      <div class="indicator-step">
+        <div class="circle-dot dot-3">3</div>
+        <span>Dwell (400ms) + Intentional Blink (220–850ms)</span>
+      </div>
+      <div class="indicator-arrow">&rarr;</div>
+      <div class="indicator-step">
+        <div class="circle-dot dot-4">4</div>
+        <span>Text Prediction, TTS Voice &amp; Caregiver Alert</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

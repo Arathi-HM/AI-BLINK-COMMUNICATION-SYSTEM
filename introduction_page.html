@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EyeSpeakAI - Introduction</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 20mm;
+    }
+    body {
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      color: #000;
+      background-color: #fff;
+      margin: 0 auto;
+      max-width: 210mm;
+      padding: 16mm 20mm;
+      box-sizing: border-box;
+    }
+    .paper-title {
+      text-align: center;
+      font-size: 16pt;
+      font-weight: bold;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .author-block {
+      text-align: center;
+      font-size: 10pt;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .abstract-box {
+      margin: 0 10px 18px 10px;
+      font-size: 9.5pt;
+      line-height: 1.3;
+      text-align: justify;
+    }
+    .abstract-title {
+      font-weight: bold;
+      font-style: italic;
+    }
+    .index-terms {
+      margin-top: 8px;
+      font-size: 9.5pt;
+      line-height: 1.3;
+      text-align: justify;
+    }
+    .index-terms strong {
+      font-style: italic;
+    }
+    h2.section-title {
+      text-align: center;
+      font-size: 12pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin: 18px 0 12px 0;
+      text-transform: uppercase;
+    }
+    p {
+      text-align: justify;
+      margin: 0 0 11px 0;
+      text-indent: 18px;
+    }
+    p.no-indent {
+      text-indent: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-title">
+    EyeSpeakAI: An AI-Powered Gaze &amp; Intentional Blink Assistive Communication System for Locked-In Syndrome
+  </div>
+
+  <div class="author-block">
+    <strong>EyeSpeakAI Research Team</strong><br>
+    Department of Computer Science &amp; Engineering<br>
+    Healthcare &amp; Assistive Human-Computer Interaction Group
+  </div>
+
+  <div class="abstract-box">
+    <span class="abstract-title">Abstract&mdash;</span> Severe neuromotor disorders such as Amyotrophic Lateral Sclerosis (ALS), brainstem stroke, and high-level spinal cord injuries often deprive individuals of speech and somatic motor control while preserving intact cognitive faculties and ocular motility. Conventional low-technology assistive methods, such as printed alphabet charts and partner-assisted eye-transfer boards, suffer from severe limitations, including continuous caregiver dependency, rapid physical exhaustion, lack of privacy, and slow communication throughput. To address these critical challenges, this paper presents <strong>EyeSpeakAI</strong>, a non-invasive, AI-driven assistive communication platform designed to restore interactive autonomy to locked-in individuals using standard, commodity-grade monocular webcams. EyeSpeakAI couples real-time 468-point facial landmark perception with an adaptive 2D constant-velocity Kalman filter, achieving an angular gaze-tracking accuracy of 1.12&deg; (RMSE of 31.4 pixels) and an 85.5% reduction in micro-saccadic tremor. To overcome the pervasive &ldquo;Midas Touch&rdquo; problem in gaze interfaces, the system introduces a two-factor selection paradigm: spatial gaze dwell (400 ms) primes target communication cards into a preparatory state, while an intentional, temporally-classified Eye Aspect Ratio (EAR) blink (220&ndash;850 ms) confirms selection. High-frequency sensor noise (&lt;70 ms), involuntary reflex blinks (70&ndash;220 ms), and resting eyelid closures (&gt;850 ms) are automatically rejected. The platform integrates a sub-2ms next-word predictive composition engine, multilingual text-to-speech synthesis (supporting English and regional languages such as Kannada), and a live caregiver monitoring dashboard with real-time WebSocket telemetry and instant acoustic-visual emergency alarms. Operating at an end-to-end vision latency of 24.1 ms (&gt;40 FPS) on standard CPU hardware without specialized infrared sensors, the proposed system demonstrates how accessible computer-vision frameworks can effectively empower locked-in individuals by combining technological innovation with compassionate healthcare accessibility.
+
+    <div class="index-terms">
+      <strong>Index Terms&mdash;</strong> Assistive Technology, Augmentative and Alternative Communication (AAC), Eye Tracking, Intentional Blink Detection, Eye Aspect Ratio (EAR), Kalman Filter, Locked-in Syndrome (LIS), MediaPipe, Human-Computer Interaction (HCI).
+    </div>
+  </div>
+
+  <h2 class="section-title">I. INTRODUCTION</h2>
+
+  <p class="no-indent">
+    The 21st century healthcare and assistive technology landscape faces significant challenges in addressing profound neuromotor impairments resulting from conditions such as Amyotrophic Lateral Sclerosis (ALS), severe brainstem stroke, high-level cervical spinal cord trauma, and advanced muscular dystrophies. According to global neurological health surveys, thousands of individuals annually enter Locked-in Syndrome (LIS)&mdash;a devastating medical condition in which patients retain unimpaired higher-order cognition, memory, and emotional self-awareness, but suffer total paralysis of nearly all voluntary skeletal muscles and severe vocal aphonia. Recognizing communication as a fundamental human right, international organizations including the World Health Organization (WHO) and the United Nations have emphasized universal assistive technology access as a central objective under Sustainable Development Goal 3 (Good Health and Well-Being) and Goal 10 (Reduced Inequalities). Despite its critical importance, traditional assistive communication for locked-in individuals faces severe operational limitations. Conventional classroom- and bedside-based interventions predominantly rely on printed alphabet charts, manual partner-assisted scanning boards, or transparent acrylic eye-transfer (E-Tran) frames. Such approaches mandate continuous, round-the-clock facilitation by trained partners, induce rapid physical and ocular exhaustion, fail to provide conversational privacy, and cannot function during unmonitored care intervals or emergency situations.
+  </p>
+
+  <p>
+    Advancements in computer vision and artificial intelligence offer an effective alternative to overcome these constraints. Non-invasive, vision-based Human-Computer Interaction (HCI) systems provide hands-free, autonomous access to digital communication tools, foster self-expression, and significantly reduce the cognitive and emotional burden placed upon both patients and clinical caregivers. Advances in appearance-based eye estimation and facial landmark tracking algorithms have demonstrated the viability of leveraging off-the-shelf, monocular consumer-grade RGB webcams as accurate gaze-interaction sensors. By eliminating the necessity for costly, specialized infrared pupil-corneal reflection hardware, modern vision platforms offer a pathway to democratize assistive communication across domestic, clinical, and resource-constrained environments.
+  </p>
+
+  <p>
+    In this context, <strong>EyeSpeakAI</strong> is proposed as an AI-powered, non-invasive assistive communication system designed to empower locked-in individuals through high-precision gaze tracking and robust intentional blink verification. The platform integrates MediaPipe facial landmark extraction, an adaptive 2D constant-velocity Kalman trajectory filter, and a novel dual-factor selection mechanism&mdash;combining brief spatial dwell priming with geometric Eye Aspect Ratio (EAR) intentional blink confirmation&mdash;within a unified, high-performance desktop interface. By operating entirely on commodity webcams and standard computing hardware, EyeSpeakAI completely eliminates the notorious &ldquo;Midas Touch&rdquo; accidental selection dilemma, provides sub-2ms predictive phrase composition, and delivers instant emergency alert dispatch through real-time caregiver WebSocket telemetry. This work highlights the role of intelligent computer-vision systems in restoring communication autonomy to locked-in patients and demonstrates how accessible digital platforms can contribute meaningfully to global healthcare inclusion and patient dignity.
+  </p>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fig 1. Logical Block Diagram of EyeSpeakAI System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #ffffff;
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      width: 1480px;
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+    }
+    svg {
+      width: 1440px;
+      height: 400px;
+      background: #ffffff;
+    }
+    .box-rect {
+      fill: #ffffff;
+      stroke: #111111;
+      stroke-width: 1.3px;
+      rx: 7px;
+      ry: 7px;
+    }
+    .text-title {
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      font-size: 14px;
+      font-weight: bold;
+      fill: #000000;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .text-sub {
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      font-size: 11.5px;
+      fill: #333333;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .arrow-line {
+      stroke: #111111;
+      stroke-width: 1.3px;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+    .icon {
+      stroke: #222222;
+      fill: none;
+      stroke-width: 1.3px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .caption {
+      font-family: "Times New Roman", Times, "Nimbus Roman No9 L", serif;
+      font-size: 15px;
+      text-align: center;
+      margin-top: 8px;
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <svg viewBox="0 0 1440 390">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111111" />
+      </marker>
+    </defs>
+
+    <!-- ============================================================== -->
+    <!-- 1. LEFT-SIDE INPUT BLOCK: Webcam Input                         -->
+    <!-- Box: x=30, width=175, y=155, height=80 (Center Y = 195)        -->
+    <!-- ============================================================== -->
+    <rect class="box-rect" x="30" y="155" width="175" height="80" />
+    <!-- Webcam Icon -->
+    <g transform="translate(40, 180)">
+      <circle cx="12" cy="11" r="9" class="icon" />
+      <circle cx="12" cy="11" r="4.5" class="icon" />
+      <circle cx="12" cy="11" r="1.5" fill="#222" />
+      <path d="M 8 20 L 16 20" class="icon" />
+      <path d="M 12 20 L 12 24" class="icon" />
+      <path d="M 5 24 L 19 24" class="icon" />
+    </g>
+    <text class="text-title" x="126" y="184">Webcam Input</text>
+    <text class="text-sub" x="126" y="204">Real-Time Video Frames</text>
+
+    <!-- Arrow: 1 -> 2 -->
+    <path class="arrow-line" d="M 205 195 L 245 195" />
+
+    <!-- ============================================================== -->
+    <!-- 2. FACIAL PROCESSING BLOCK: MediaPipe Landmark Extraction       -->
+    <!-- Box: x=245, width=205, y=155, height=80                       -->
+    <!-- ============================================================== -->
+    <rect class="box-rect" x="245" y="155" width="205" height="80" />
+    <!-- Face Landmark Mesh Icon -->
+    <g transform="translate(254, 180)">
+      <ellipse cx="12" cy="14" rx="9" ry="12" class="icon" />
+      <circle cx="9" cy="12" r="1.2" fill="#222" />
+      <circle cx="15" cy="12" r="1.2" fill="#222" />
+      <path d="M 9 19 Q 12 22 15 19" class="icon" />
+      <!-- Mesh dots -->
+      <circle cx="12" cy="4" r="0.9" fill="#444" />
+      <circle cx="5" cy="14" r="0.9" fill="#444" />
+      <circle cx="19" cy="14" r="0.9" fill="#444" />
+      <circle cx="12" cy="24" r="0.9" fill="#444" />
+    </g>
+    <text class="text-title" x="355" y="180">Facial Processing</text>
+    <text class="text-sub" x="355" y="198">MediaPipe FaceMesh</text>
+    <text class="text-sub" x="355" y="214">468 Facial &amp; 10 Iris Points</text>
+
+    <!-- Branching Arrows: 2 -> 3 (Top & Bottom) -->
+    <path class="arrow-line" d="M 450 195 L 478 195 L 478 100 L 505 100" />
+    <path class="arrow-line" d="M 450 195 L 478 195 L 478 290 L 505 290" />
+
+    <!-- ============================================================== -->
+    <!-- 3. MIDDLE PROCESSING MODULES (Vertically Stacked)               -->
+    <!-- ============================================================== -->
+    
+    <!-- 3A. Gaze Tracking (Top) -->
+    <rect class="box-rect" x="505" y="60" width="190" height="80" />
+    <!-- Eye & Iris Position Icon -->
+    <g transform="translate(515, 84)">
+      <path d="M 2 15 C 7 7, 19 7, 24 15 C 19 23, 7 23, 2 15 Z" class="icon" />
+      <circle cx="13" cy="15" r="4.5" class="icon" />
+      <circle cx="13" cy="15" r="1.8" fill="#222" />
+      <line x1="13" y1="8" x2="13" y2="10" class="icon" />
+      <line x1="13" y1="20" x2="13" y2="22" class="icon" />
+      <line x1="6" y1="15" x2="8" y2="15" class="icon" />
+      <line x1="18" y1="15" x2="20" y2="15" class="icon" />
+    </g>
+    <text class="text-title" x="612" y="85">Gaze Tracking</text>
+    <text class="text-sub" x="612" y="103">Iris Position Estimation</text>
+    <text class="text-sub" x="612" y="119">Gaze Coordinate Calculation</text>
+
+    <!-- 3B. Blink Detection (Bottom) -->
+    <rect class="box-rect" x="505" y="250" width="190" height="80" />
+    <!-- EAR Blink Icon -->
+    <g transform="translate(515, 276)">
+      <path d="M 2 14 Q 13 6 24 14" class="icon" />
+      <path d="M 2 14 Q 13 19 24 14" class="icon" />
+      <line x1="13" y1="9" x2="13" y2="17" class="icon" stroke-dasharray="1.5,1.5" />
+      <path d="M 6 20 L 4 24" class="icon" />
+      <path d="M 13 20 L 13 25" class="icon" />
+      <path d="M 20 20 L 22 24" class="icon" />
+    </g>
+    <text class="text-title" x="612" y="275">Blink Detection</text>
+    <text class="text-sub" x="612" y="293">Eye Aspect Ratio (EAR)</text>
+    <text class="text-sub" x="612" y="309">Eye Closure Detection</text>
+
+    <!-- Converging Arrows: 3A & 3B -> 4 -->
+    <path class="arrow-line" d="M 695 100 L 722 100 L 722 195 L 750 195" />
+    <path class="arrow-line" d="M 695 290 L 722 290 L 722 195 L 750 195" />
+
+    <!-- ============================================================== -->
+    <!-- 4. CENTRAL SELECTION MODULE: Two-Stage Selection               -->
+    <!-- Box: x=750, width=210, y=152, height=86                       -->
+    <!-- ============================================================== -->
+    <rect class="box-rect" x="750" y="152" width="210" height="86" />
+    <!-- Two-Stage Target & Checkmark Icon -->
+    <g transform="translate(758, 178)">
+      <rect x="2" y="2" width="20" height="20" rx="3" class="icon" />
+      <circle cx="12" cy="12" r="5.5" class="icon" stroke-dasharray="2,2" />
+      <path d="M 7 12 L 11 16 L 17 8" class="icon" stroke-width="1.6" />
+    </g>
+    <text class="text-title" x="866" y="177">Two-Stage Selection</text>
+    <text class="text-sub" x="866" y="197">Gaze Target Highlighting</text>
+    <text class="text-sub" x="866" y="213">Blink Selection Confirmation</text>
+
+    <!-- Arrow: 4 -> 5 -->
+    <path class="arrow-line" d="M 960 195 L 995 195" />
+
+    <!-- ============================================================== -->
+    <!-- 5. MESSAGE PROCESSING MODULE: Communication Board              -->
+    <!-- Box: x=995, width=195, y=155, height=80                       -->
+    <!-- ============================================================== -->
+    <rect class="box-rect" x="995" y="155" width="195" height="80" />
+    <!-- Communication Board / Keyboard Icon -->
+    <g transform="translate(1004, 180)">
+      <rect x="2" y="3" width="20" height="15" rx="2" class="icon" />
+      <line x1="5" y1="7" x2="8" y2="7" class="icon" />
+      <line x1="10" y1="7" x2="13" y2="7" class="icon" />
+      <line x1="15" y1="7" x2="18" y2="7" class="icon" />
+      <line x1="6" y1="11" x2="9" y2="11" class="icon" />
+      <line x1="11" y1="11" x2="17" y2="11" class="icon" />
+      <path d="M 2 18 L 6 18 L 4 22 Z" fill="#222" />
+    </g>
+    <text class="text-title" x="1102" y="180">Message Processing</text>
+    <text class="text-sub" x="1102" y="198">Communication Board</text>
+    <text class="text-sub" x="1102" y="214">Message Composition</text>
+
+    <!-- Branching Arrows: 5 -> 6 (Top & Bottom) -->
+    <path class="arrow-line" d="M 1190 195 L 1215 195 L 1215 100 L 1235 100" />
+    <path class="arrow-line" d="M 1190 195 L 1215 195 L 1215 290 L 1235 290" />
+
+    <!-- ============================================================== -->
+    <!-- 6. RIGHT-SIDE OUTPUT MODULES (Vertically Stacked)               -->
+    <!-- ============================================================== -->
+
+    <!-- 6A. Text-to-Speech Output (Top) -->
+    <rect class="box-rect" x="1235" y="60" width="175" height="80" />
+    <!-- Audio Speaker Icon -->
+    <g transform="translate(1243, 85)">
+      <polygon points="2,13 6,13 11,8 11,22 6,17 2,17" class="icon" fill="#fff" />
+      <path d="M 14 11 A 5 5 0 0 1 14 19" class="icon" />
+      <path d="M 17 8 A 9 9 0 0 1 17 22" class="icon" />
+    </g>
+    <text class="text-title" x="1330" y="85">Speech Output</text>
+    <text class="text-sub" x="1330" y="103">Text-to-Speech (TTS)</text>
+    <text class="text-sub" x="1330" y="119">Spoken Communication</text>
+
+    <!-- 6B. Caregiver / Doctor Interface (Bottom) -->
+    <rect class="box-rect" x="1235" y="250" width="175" height="80" />
+    <!-- Caregiver / Doctor Monitor Icon -->
+    <g transform="translate(1243, 275)">
+      <rect x="2" y="3" width="20" height="14" rx="2" class="icon" />
+      <line x1="7" y1="17" x2="17" y2="17" class="icon" />
+      <line x1="12" y1="17" x2="12" y2="22" class="icon" />
+      <line x1="7" y1="22" x2="17" y2="22" class="icon" />
+      <path d="M 5 10 L 8 10 L 10 7 L 12 13 L 14 10 L 18 10" class="icon" stroke-width="1.1" />
+    </g>
+    <text class="text-title" x="1330" y="275">Caregiver / Doctor</text>
+    <text class="text-sub" x="1330" y="293">Communication &amp; Session</text>
+    <text class="text-sub" x="1330" y="309">Emergency Information</text>
+
+  </svg>
+
+  <div class="caption">
+    <strong>Fig 1. Logical block diagram representing the workflow and architecture of the EyeSpeakAI system</strong>
+  </div>
+
+</body>
+</html>

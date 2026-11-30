@@ -1,0 +1,22 @@
+{
+  "name": "eyespeak-ai",
+  "version": "1.0.0",
+  "description": "EyeSpeakAI – Integrated Eye Communication Assistant & Caregiver Monitor",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"uvicorn app.main:app --host 0.0.0.0 --port 8000\" \"electron .\""
+  },
+  "keywords": [
+    "eyespeak",
+    "aac",
+    "assistive-technology",
+    "gaze-tracking",
+    "eye-communication"
+  ],
+  "author": "EyeSpeakAI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^29.1.5"
+  }
+}
